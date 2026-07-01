@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nitin Pai</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Satoshi:wght@300;400;500;600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0c0c0f;
+    --border: #1f1f28;
+    --text: #e8e8f0;
+    --muted: #6b6b82;
+    --accent: #00d4aa;
+    --accent2: #7c6aff;
+    --card: #111115;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Satoshi', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 24px;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,170,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,170,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap {
+    max-width: 720px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  .header {
+    margin-bottom: 64px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .name {
+    font-family: 'Clash Display', sans-serif;
+    font-size: clamp(48px, 10vw, 88px);
+    font-weight: 600;
+    letter-spacing: -3px;
+    line-height: 1.0;
+    margin-bottom: 16px;
+  }
+
+  .name span { color: var(--accent); }
+
+  .tagline {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 2px;
+  }
+
+  /* Projects */
+  .projects {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .project {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 24px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .project:hover {
+    border-color: rgba(0,212,170,0.4);
+    transform: translateX(6px);
+  }
+
+  .project-left {}
+
+  .project-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+
+  .project-name {
+    font-family: 'Clash Display', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+
+  .project-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .ptag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: var(--border);
+    color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+
+  .project-arrow {
+    font-size: 20px;
+    color: var(--accent);
+    opacity: 0;
+    transition: opacity 0.2s;
+    flex-shrink: 0;
+  }
+
+  .project:hover .project-arrow { opacity: 1; }
+
+  /* Live badge */
+  .live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--accent);
+    letter-spacing: 1px;
+    padding: 3px 8px;
+    border: 1px solid rgba(0,212,170,0.3);
+    border-radius: 10px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  .live-dot {
+    width: 5px;
+    height: 5px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 48px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 480px) {
+    .project { grid-template-columns: 1fr; }
+    .project-arrow { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="name">Nitin <span>Pai</span></div>
+  </div>
+
+  <!-- Projects -->
+  <div class="projects">
+
+    <a href="https://github.com/Ni3Pai/ai-banking-platform" class="project" target="_blank">
+      <div class="project-left">
+        <div class="project-meta">Project 05 · Capstone</div>
+        <div class="project-name">
+          🏦 AI Banking Platform
+          <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+        </div>
+        <div class="project-desc">Unified platform with 4 enterprise AI tools. FastAPI backend, Dockerised, deployed live with public API docs.</div>
+        <div class="project-tags">
+          <span class="ptag">Python</span>
+          <span class="ptag">FastAPI</span>
+          <span class="ptag">Docker</span>
+          <span class="ptag">LLaMA 3.3</span>
+          <span class="ptag">Railway</span>
+        </div>
+      </div>
+      <div class="project-arrow">→</div>
+    </a>
+
+    <a href="https://github.com/Ni3Pai/eu-taxonomy-assessment-tool" class="project" target="_blank">
+      <div class="project-left">
+        <div class="project-meta">Project 04</div>
+        <div class="project-name">🌱 EU Taxonomy Assessment Tool</div>
+        <div class="project-desc">EU Taxonomy Compass assessment tool.</div>
+        <div class="project-tags">
+          <span class="ptag">Python</span>
+          <span class="ptag">EU Taxonomy</span>
+          <span class="ptag">ESG</span>
+          <span class="ptag">NACE Codes</span>
+        </div>
+      </div>
+      <div class="project-arrow">→</div>
+    </a>
+
+    <a href="https://github.com/Ni3Pai/eu-ai-act-checker" class="project" target="_blank">
+      <div class="project-left">
+        <div class="project-meta">Project 03</div>
+        <div class="project-name">⚖️ EU AI Act Compliance Checker</div>
+        <div class="project-desc">Classifies AI use cases under EU AI Act risk tiers. Generates compliance requirements, red flags and recommended actions for financial services.</div>
+        <div class="project-tags">
+          <span class="ptag">Python</span>
+          <span class="ptag">EU AI Act</span>
+          <span class="ptag">Compliance</span>
+          <span class="ptag">LLM</span>
+        </div>
+      </div>
+      <div class="project-arrow">→</div>
+    </a>
+
+    <a href="https://github.com/Ni3Pai/ai-po-assistant" class="project" target="_blank">
+      <div class="project-left">
+        <div class="project-meta">Project 02</div>
+        <div class="project-name">📋 AI PO Assistant</div>
+        <div class="project-desc">Generates production-ready user stories, Given/When/Then acceptance criteria and Definition of Done from plain English requirements.</div>
+        <div class="project-tags">
+          <span class="ptag">Python</span>
+          <span class="ptag">Prompt Engineering</span>
+          <span class="ptag">Banking</span>
+        </div>
+      </div>
+      <div class="project-arrow">→</div>
+    </a>
+
+    <a href="https://github.com/Ni3Pai/ai-banking-risk-tool" class="project" target="_blank">
+      <div class="project-left">
+        <div class="project-meta">Project 01</div>
+        <div class="project-name">🏦 AI Banking Risk Assessor</div>
+        <div class="project-desc">AI-powered customer risk scoring using LLM reasoning. Returns structured JSON with risk score, level and actionable recommendations.</div>
+        <div class="project-tags">
+          <span class="ptag">Python</span>
+          <span class="ptag">Groq API</span>
+          <span class="ptag">Structured Output</span>
+        </div>
+      </div>
+      <div class="project-arrow">→</div>
+    </a>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <a href="https://github.com/Ni3Pai" target="_blank">github.com/Ni3Pai</a>
+  </div>
+
+</div>
+</body>
+</html>
